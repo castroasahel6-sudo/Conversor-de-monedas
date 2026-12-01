@@ -41,7 +41,11 @@ jobs:
             libncursesw5-dev \
             libtinfo5 \
             cmake
-
+      - name: Comprobar AIDL
+        run: |
+          echo "Buscando AIDL..."
+          find /usr -name aidl -type f 2>/dev/null
+          aidl --version || true
       - name: Instalar Buildozer
         run: |
           python -m pip install --upgrade pip
