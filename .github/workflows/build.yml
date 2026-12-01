@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      -       - name: Extraer proyecto
+      - name: Extraer proyecto
         run: |
           ZIP=$(find . -type f -iname "*.zip" | head -n 1)
           if [ -z "$ZIP" ]; then
