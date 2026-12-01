@@ -10,9 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extraer proyecto
+      -       - name: Extraer proyecto
         run: |
-          unzip -o Conversor_Monedas_APK_EXE_proyecto.zip
+          ZIP=$(find . -type f -iname "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "No se encontró ningún archivo ZIP"
+            exit 1
+          fi
+          unzip -o "$ZIP" -d .
 
       - uses: actions/setup-python@v5
         with:
@@ -29,9 +34,9 @@ jobs:
           python -m pip install buildozer cython
 
       - name: Construir APK
-        working-directory: Conversor_Monedas_proyecto/Conversor_Monedas/android_app
+        working-directory: Conversor_Monedas/android_app
         run: buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: Convertidor-Android-APK
-          path: Conversor_Monedas_proyecto/Conversor_Monedas/android_app/bin/*.apk
+          path: Conversor_Monedas/android_app/bin/*.apk
